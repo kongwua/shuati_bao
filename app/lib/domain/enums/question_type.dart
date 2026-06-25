@@ -26,4 +26,7 @@ enum QuestionType {
       orElse: () => throw ArgumentError('Unknown question type: $trimmed'),
     );
   }
+
+  static List<QuestionType> get practiceTypes =>
+      values.where((t) => t != QuestionType.readingSub).toList();
 }
