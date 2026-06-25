@@ -48,4 +48,9 @@ class DatabaseHelper {
       },
     );
   }
+
+  /// Visible for testing only.
+  static void setTestDatabase(Database db) {
+    _db = db;
+  }
 }
