@@ -103,7 +103,7 @@ class PracticeController extends StateNotifier<PracticeState> {
         isLoading: false,
         isFavorite: favorite,
       );
-    } catch (e, st) {
+    } catch (e) {
       state = state.copyWith(isLoading: false, error: e.toString());
     }
   }

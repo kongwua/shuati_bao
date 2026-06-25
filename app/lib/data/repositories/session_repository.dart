@@ -1,5 +1,3 @@
-import 'package:sqflite/sqflite.dart';
-
 import '../../domain/models/practice_session.dart';
 import '../../domain/models/session_answer.dart';
 import '../db/database_helper.dart';
