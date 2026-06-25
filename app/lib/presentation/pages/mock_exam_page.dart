@@ -108,7 +108,7 @@ class MockExamPage extends ConsumerWidget {
       ),
     );
     if (confirmed == true) {
-      final result = controller.submit();
+      final result = await controller.submit();
       if (context.mounted) {
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(

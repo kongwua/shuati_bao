@@ -172,7 +172,7 @@ class MockExamController extends StateNotifier<MockExamState> {
   void next() => moveTo(state.currentIndex + 1);
   void previous() => moveTo(state.currentIndex - 1);
 
-  MockExamResult submit() {
+  Future<MockExamResult> submit() async {
     _timer?.cancel();
     if (state.isFinished) {
       return _buildResult();
@@ -201,7 +201,7 @@ class MockExamController extends StateNotifier<MockExamState> {
       final isObjective = q.type != QuestionType.shortAnswer &&
           q.type != QuestionType.readingPassage;
       if (isObjective) {
-        _userRepo.recordAnswer(
+        await _userRepo.recordAnswer(
           questionId: q.id!,
           answer: answer,
           isCorrect: result.isCorrect,

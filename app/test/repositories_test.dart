@@ -23,14 +23,10 @@ void main() {
     setUp(() async {
       final db = await DatabaseHelper.createInMemory();
       DatabaseHelper.setTestDatabase(db);
+      addTearDown(() => DatabaseHelper.closeIfCurrent(db));
       bankRepo = QuestionBankRepository();
       questionRepo = QuestionRepository();
       userRepo = UserStateRepository();
-    });
-
-    tearDown(() async {
-      final db = await DatabaseHelper.database;
-      await db.close();
     });
 
     test('inserts bank and questions', () async {

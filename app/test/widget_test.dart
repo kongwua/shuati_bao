@@ -16,11 +16,7 @@ void main() {
   setUp(() async {
     final db = await DatabaseHelper.createInMemory();
     DatabaseHelper.setTestDatabase(db);
-  });
-
-  tearDown(() async {
-    final db = await DatabaseHelper.database;
-    await db.close();
+    addTearDown(() => DatabaseHelper.closeIfCurrent(db));
   });
 
   testWidgets('App renders home page', (WidgetTester tester) async {

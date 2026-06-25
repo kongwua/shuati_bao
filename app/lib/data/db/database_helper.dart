@@ -53,4 +53,13 @@ class DatabaseHelper {
   static void setTestDatabase(Database db) {
     _db = db;
   }
+
+  /// Closes [db] only if it is still the current database.
+  /// Visible for testing only.
+  static Future<void> closeIfCurrent(Database db) async {
+    if (_db == db) {
+      await _db?.close();
+      _db = null;
+    }
+  }
 }
